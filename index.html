@@ -30,8 +30,15 @@ footer{color:var(--mut);font-size:.82rem;border-top:1px solid var(--line);margin
 <body><div class="wrap">
 <h1>台灣黑熊紀錄片 · 影片放大三方案對比</h1>
 <div class="sub">來源 H3 原生 960×544 → 放大到 1920×1088（×2）· 全片 135s / 3243 幀 / 24fps · <a href="https://simon99.github.io/minimax-h3-upscale-report/">→ 方案技術分析報告</a></div>
-<div class="tip">💡 <b>怎麼比：</b>點全螢幕、在細節多的鏡頭（涉水浪花、樹葉、毛髮）按暫停逐格看。<b>Lanczos</b> 最軟當基準；<b>Compact</b> 是 CPU 可與 GPU 生成並行的「免費」放大；<b>x4plus</b> 最銳、細節最強但最吃 GPU。三片同源同長，可切換對照。</div>
+<div class="tip">💡 <b>怎麼比：</b>點全螢幕、在細節多的鏡頭（涉水浪花、樹葉、毛髮）按暫停逐格看。<b>FlashVSR</b> 本機畫質最強（細節真、無脆感，全 1088）；<b>x4plus</b> 最銳但略脆；<b>Compact</b> 是 CPU 可與 GPU 生成並行的「免費」放大；<b>Lanczos</b> 最軟當基準。四片同源同長，可切換對照。</div>
 
+    <section class="card">
+      <div class="chd"><h2>FlashVSR ⚡</h2><span class="tag gpu">GPU · 一步擴散 · 本機最佳</span></div>
+      <p class="note">一步擴散串流 VSR(底層 Wan2.1)。<b>本機實測畫質最強</b>——把蕨葉、苔蘚、毛髮的真實細節解出來,又沒有 GAN 的脆感,且全 1088。全片逐鏡處理約 95 分。</p>
+      <video controls preload="metadata" playsinline poster="">
+        <source src="https://github.com/Simon99/bear-upscale-compare/releases/download/v1/bear_flashvsr_1088.mp4" type="video/mp4">您的瀏覽器不支援內嵌播放，請直接下載。</video>
+        <div class="dl"><a href="https://github.com/Simon99/bear-upscale-compare/releases/download/v1/bear_flashvsr_1088.mp4" download>⬇ 下載 FlashVSR ⚡（337MB）</a></div>
+    </section>
     <section class="card">
       <div class="chd"><h2>Real-ESRGAN x4plus</h2><span class="tag gpu">GPU · 最佳細節</span></div>
       <p class="note">重模型逐幀 ×4 再降到 1088，<b>細節／銳度最強</b>（尤其樹葉、毛髮、水花）。跑在 GPU，全片 3244 幀約 2.7 小時（3.0s/幀）。</p>
